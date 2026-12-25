@@ -131,15 +131,29 @@ Full protocol, rubric, and threat model: [JUDGING.md](./JUDGING.md) · [SECURITY
 
 ## Ideas nobody has claimed yet
 
-_Taken so far: sequence packing + completion-only masking (record #1)._
+**Already on the board:** sequence packing + completion-only masking (#1) · one short epoch
+at a higher LR on a small subset (#2) · pruning to the shortest 4,000 examples and chunked
+completion-only cross-entropy (#3) · best-fit packing, dropping `down_proj` and fusing the
+base + LoRA-A matmuls (#4) · direct weight loading and a staged schedule that ends on a
+cached frozen prefix (#5).
 
-1-epoch aggressive-LR schedules · data pruning (train on the hardest 2k examples?) ·
-block-diagonal/varlen packing attention · QLoRA NF4 vs bf16 tradeoff · rsLoRA / DoRA /
-PiSSA init · LoRA+ (asymmetric LR for A/B) · NEFTune noise · curriculum ordering ·
-rank/placement search (MLP-only vs attention-only) · `torch.compile` · Unsloth kernels ·
-Liger kernels · fused cross-entropy · smarter warmup for short runs
+**Still open:**
 
-Claim one, beat 0m 22s, get your name on the board.
+- Porting record #5's staged schedule and frozen-prefix cache to Track 2
+- Pruning by difficulty or quality instead of length
+- Block-diagonal/varlen packing attention (every packed record so far attends across example seams)
+- QLoRA NF4 vs bf16
+- rsLoRA / DoRA / PiSSA init
+- LoRA+ (asymmetric LR for A/B)
+- NEFTune noise
+- Curriculum ordering
+- MLP-only vs attention-only placement
+- Unsloth kernels
+
+Two to think about first: record #3's notes skip Liger kernels and `torch.compile`, because
+the step is already matmul-bound and compile time is on the clock.
+
+Claim one, beat 0m 22s on Track 1 or 0m 50s on Track 2, get your name on the board.
 
 ## FAQ
 
